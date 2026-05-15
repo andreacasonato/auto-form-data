@@ -30,17 +30,15 @@ def main():
     if not data:
         return
 
-    # Look up the requested field in the dictionary
-    # .get() returns None if the key doesn't exist, instead of crashing
-    # .lower() so "Email" and "email" both work
     value = data.get(args.field.lower())
 
-    # If field doesn't exist, tell the user clearly
     if value is None:
-        print(f"Field '{args.field}' not found in data.json.")
+        # Show available fields instead of a generic error
+        available = ", ".join(data.keys())
+        print(f"Field '{args.field}' not found.")
+        print(f"Available fields: {available}")
         return
 
-    # Copy the value to clipboard
     pyperclip.copy(value)
     print(f"Copied {args.field}: {value}")
 
